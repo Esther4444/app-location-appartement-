@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Thème Les Résidences B&B — mêmes couleurs et mêmes composants sur toutes les pages
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Couleurs du logo des Résidences B&B : vert forêt (sapins), vert feuille (toits), doré, blanc */
+  --color-brand-50: #eff8ec;
+  --color-brand-100: #dbf0d3;
+  --color-brand-200: #b6e0a6;
+  --color-brand-300: #86c96c;
+  --color-brand-400: #5aae36;
+  --color-brand-500: #489c00; /* vert feuille du logo */
+  --color-brand-600: #2c7c08;
+  --color-brand-700: #0b5d10; /* vert forêt du logo */
+  --color-brand-800: #074d0c;
+  --color-brand-900: #053e09;
+  --color-brand-950: #032605;
+
+  /* Accent : doré */
+  --color-accent-50: #fdf9ec;
+  --color-accent-100: #faefc8;
+  --color-accent-200: #f4dc8c;
+  --color-accent-300: #e9c35a;
+  --color-accent-400: #d9a92e;
+  --color-accent-500: #c08f1d;
+  --color-accent-600: #9e7114;
+  --color-accent-700: #7d5612;
+
+  /* Neutres : blanc et gris très légèrement verts (plus de beige) */
+  --color-sable-50: #fcfdfb;
+  --color-sable-100: #f3f5f1;
+  --color-sable-200: #e5e9e2;
+  --color-sable-300: #cfd5ca;
+  --color-encre: #142016;
+
+  --shadow-carte: 0 1px 2px rgb(20 32 22 / 0.04), 0 4px 16px -4px rgb(20 32 22 / 0.08);
+  --shadow-flottant: 0 12px 40px -8px rgb(20 32 22 / 0.25);
+
+  --animate-apparition: apparition 0.18s ease-out;
+  --animate-glisse: glisse 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+  @keyframes apparition {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes glisse {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-sable-50 text-encre font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-encre;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+}
+
+/* Impression des contrats et quittances : seul le document est imprimé */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .zone-impression,
+  .zone-impression * {
+    visibility: visible;
+  }
+  .zone-impression {
+    position: absolute;
+    inset: 0;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  .non-imprimable {
+    display: none !important;
+  }
+  /* Le document peut être affiché dans une fenêtre modale : on lève les limites de hauteur */
+  [role="dialog"],
+  [role="dialog"] * {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  @page {
+    margin: 16mm;
+  }
+}

@@ -1,0 +1,14 @@
+# Dépendances et fichiers générés
+node_modules/
+.next/
+vendor/
+
+# Secrets (ne jamais publier)
+.env
+.env.*
+!.env.example
+
+# Divers
+.DS_Store
+Thumbs.db
+~$*.docx
