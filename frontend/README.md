@@ -1,4 +1,4 @@
-# Domora — Frontend (Next.js)
+# Les Résidences B&B — Frontend (Next.js)
 
 Application de gestion de location d'appartements : page publique, espace propriétaire et espace locataire.
 Next.js 16 (App Router, JavaScript) et Tailwind CSS 4.
